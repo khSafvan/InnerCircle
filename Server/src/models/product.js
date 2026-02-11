@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const User = require("./user");
 
 const productSchema = new mongoose.Schema(
   {
@@ -29,6 +30,7 @@ const productSchema = new mongoose.Schema(
           _id: {
             type: mongoose.Schema.Types.ObjectId,
             required: true,
+            ref: "User",
           },
         },
       ],
