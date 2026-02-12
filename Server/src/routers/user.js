@@ -41,7 +41,7 @@ router.post("/users/logout", auth, async (req, res) => {
   }
 });
 
-router.post("/users/logoutAll", auth, async (req, res) => {
+router.post("/users/logout/forced", auth, async (req, res) => {
   try {
     req.user.tokens = [];
     await req.user.save();
@@ -57,7 +57,7 @@ router.get("/users/me", auth, async (req, res) => {
 
 router.patch("/users/me", auth, async (req, res) => {
   const updates = Object.keys(req.body);
-  const allowedUpdates = ["name", "email", "password", "age"];
+  const allowedUpdates = ["name", "email", "password", "age", "avatar"];
   const isValidOperation = updates.every((update) =>
     allowedUpdates.includes(update)
   );

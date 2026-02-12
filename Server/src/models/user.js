@@ -23,6 +23,10 @@ const userSchema = new mongoose.Schema(
         }
       },
     },
+    avatar: {
+      data: Buffer,
+      contentType: String,
+    },
     username: {
       type: String,
       unique: true,
@@ -70,12 +74,6 @@ const userSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
-
-// userSchema.virtual("owner", {
-//   ref: "Product",
-//   localField: "_id",
-//   foreignField: "owner",
-// });
 
 userSchema.methods.toJSON = function () {
   const user = this;
