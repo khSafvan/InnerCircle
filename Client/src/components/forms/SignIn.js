@@ -6,12 +6,14 @@ import TextField from "@mui/material/TextField";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
 import Link from "@mui/material/Link";
-import Grid from "@mui/material/Grid";
+import Stack from "@mui/material/Stack";
 import Box from "@mui/material/Box";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { ThemeProvider } from "@mui/material/styles";
+import { theme } from "./SignUp";
+import Grid from "@mui/material/Grid";
 
 function Copyright(props) {
   return (
@@ -23,15 +25,13 @@ function Copyright(props) {
     >
       {"Copyright © "}
       <Link color="inherit" href="https://mui.com/">
-        Your Website
+        InnerCircle
       </Link>{" "}
       {new Date().getFullYear()}
       {"."}
     </Typography>
   );
 }
-
-const theme = createTheme();
 
 export default function SignIn(props) {
   const handleSubmit = (event) => {
@@ -56,11 +56,8 @@ export default function SignIn(props) {
             alignItems: "center",
           }}
         >
-          <Avatar sx={{ m: 1, bgcolor: "secondary.main" }}>
-            <LockOutlinedIcon />
-          </Avatar>
           <Typography component="h1" variant="h5">
-            Sign in
+            SignIn
           </Typography>
           <Box
             component="form"
@@ -88,6 +85,19 @@ export default function SignIn(props) {
               id="password"
               autoComplete="current-password"
             />
+            <Grid container>
+              <Grid item xs>
+                <Link
+                  component="button"
+                  variant="body2"
+                  onClick={() => {
+                    props.status.setHasPasswd(false);
+                  }}
+                >
+                  Forgot password?
+                </Link>
+              </Grid>
+            </Grid>
             <FormControlLabel
               control={<Checkbox value="remember" color="primary" />}
               label="Remember me"
@@ -100,26 +110,17 @@ export default function SignIn(props) {
             >
               Sign In
             </Button>
-            <Grid container>
-              <Grid item>
-                <Button
-                  href="#"
-                  onClick={() => {
-                    props.status.setIsUser(!props.status.isUser);
-                  }}
-                  variant="text"
-                >
-                  {"Don't have an account? Sign Up"}
-                </Button>
-              </Grid>
-            </Grid>
-            <Grid container>
-              <Grid item xs>
-                <Button href="#" variant="text">
-                  Forgot password?
-                </Button>
-              </Grid>
-            </Grid>
+            <Stack spacing={1}>
+              <Button
+                onClick={() => {
+                  props.status.setIsUser(!props.status.isUser);
+                }}
+                variant="outlined"
+                fullWidth
+              >
+                {"Don't have an account? Sign Up"}
+              </Button>
+            </Stack>
           </Box>
         </Box>
         <Copyright sx={{ mt: 8, mb: 4 }} />
