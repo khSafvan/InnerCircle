@@ -1,3 +1,19 @@
+import { url } from "./config";
+
+// let user;
+
+// const getInitial = async () => {
+//   const products = await JSON.parse(
+//     await fetch(`${url}/products`, {
+//       method: "GET",
+//     })
+//   );
+//   console.log(products);
+//   return products;
+// };
+
+// export default getInitial();
+
 const products = [
   {
     name: "test product",
@@ -229,6 +245,4 @@ const products = [
   },
 ];
 
-const backup = [...products];
-export { backup };
 export default products;
