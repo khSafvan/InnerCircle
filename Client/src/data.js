@@ -1,14 +1,16 @@
 import axios from "axios";
-import { url, token } from "./config";
+import { url, token, setToken } from "./config";
 
 let products;
-let user;
+let user =
+  JSON.parse(window.localStorage.getItem("inner-circle-user")) || false;
+
 const setGlobelUser = async (value) => {
   user = value;
 };
-const setProducts = async (value) => {
-  user = value;
+const setProductsList = async (value) => {
+  products = value;
 };
 
-export { setProducts, setGlobelUser };
+export { products, user, setGlobelUser, setProductsList };
 export default products;

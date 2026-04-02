@@ -8,8 +8,9 @@ import {
   Typography,
   Stack,
 } from "@mui/material";
-
 import { Scrollbars } from "react-custom-scrollbars";
+import { Navigate } from "react-router-dom";
+//
 
 import { user } from "../../../../data";
 import Bids from "../../Details/Bids/Bids";

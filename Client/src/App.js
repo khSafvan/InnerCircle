@@ -6,40 +6,59 @@ import { user } from "./data";
 import AuthModel from "./components/Auth/AuthModel";
 import Landing from "./Landing";
 import axios from "axios";
-import { url } from "./config";
+import { url, token, setToken } from "./config";
 
-let validToken;
-const config = {
-  headers: { Authorization: `Bearer ${user.token}` },
+const refresh = async (setUser) => {
+  let tempUser;
+  if (token !== false) {
+    let responseStatus;
+    const config = {
+      headers: { Authorization: `Bearer ${token}` },
+    };
+    const getGlobelUser = async () => {
+      const response = await axios.get(`${url}/user/me`, config);
+      responseStatus = response.status;
+      if (responseStatus != 200) {
+        setToken(false);
+        tempUser = false;
+      }
+      const { data } = response;
+      tempUser = data;
+    };
+    await getGlobelUser();
+    console.log(token, user, responseStatus);
+  }
+  (async () => {
+    const { data } = await axios.get(`${url}/products`);
+    //products = data;
+  })();
 };
-(async () => {
-  validToken = (await axios.get(`${url}/user/me`, config)).status;
-})();
-
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [inProgress, setInProgress] = useState(true);
-
-  useEffect(() => {
+  console.table(user);
+  useEffect(async () => {
     const validat = setTimeout(() => {
-      console.log(validToken);
-      if (validToken === 200) {
+      console.log(token !== false && user !== false);
+      if (token !== false && user !== false) {
+        window.localStorage.setItem("inner-circle-user", JSON.stringify(user));
         setIsLoggedIn(true);
-        setInProgress(false);
-      } else if (validToken !== 200) {
-        setInProgress(false);
+      } else {
+        setIsLoggedIn(false);
       }
-
+      setInProgress(false);
       return () => {
         clearTimeout(validat);
       };
-    }, 1000);
+    }, 2000);
   }, []);
-
   const status = {
     isLoggedIn,
     setIsLoggedIn,
+    inProgress,
+    setInProgress,
   };
+
   return (
     <Fragment>
       {inProgress ? (
