@@ -161,6 +161,16 @@ router.get("/products/owner/:user", async (req, res) => {
   }
 });
 
+//fetch Posts from friends (Work in Progress)
+router.get("/user/feed", auth, async (req, res) => {
+  req.user.circle.map(async (friend) => {
+    const products = await Product.find({}).populate("owner");
+    const prods = products.filter(
+      (el) => String(el.owner.username) === String(friend)
+    );
+  });
+});
+
 //Get Recommanded product (Test: Passed)
 router.get("/recommanded", auth, async (req, res) => {
   try {
