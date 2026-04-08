@@ -1,4 +1,4 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { configureStore, getDefaultMiddleware } from "@reduxjs/toolkit";
 import userReducer from "./User/userSlice";
 import productInViewReducer from "./Products/productInViewSlice";
 import productListReducer from "./Products/productListSlice";
@@ -11,6 +11,10 @@ const store = configureStore({
     products: productListReducer,
     productInView: productInViewReducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }),
 });
 
 export default store;
