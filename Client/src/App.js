@@ -26,6 +26,7 @@ function App() {
   const [inProgress, setInProgress] = useState(true);
   const dispatch = useDispatch();
   const token = useSelector(getToken);
+  const discover = useSelector((state) => state.products.discover);
   let authHeader = {
     headers: { Authorization: `Bearer ${token}` },
   };
