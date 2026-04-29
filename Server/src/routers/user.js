@@ -188,13 +188,16 @@ router.get("/me/current", auth, async (req, res) => {
   }
 });
 
-//Notifications & FriendRequests
-
-router.get("/user/notifications", auth, async (req, res) => {
+//Mark All Notifications as Seen
+router.patch("/user/notifications/seen", auth, async (req, res) => {
   try {
-    const notifications = req.user.notifications;
-    const friendRequest = req.user.friendRequest;
-    res.send({ notifications, friendRequest });
+    req.user.notifications = req.user.notifications.map((notification) => {
+      notification.seen = true;
+      return notification;
+    });
+
+    req.user.save();
+    res.send(req.user.notifications);
   } catch (error) {
     console.log(error.message);
   }
@@ -217,7 +220,7 @@ router.get("/user/history", auth, async (req, res) => {
 //Update User Profile (Test: Passed )
 router.patch("/users/me", auth, async (req, res) => {
   const updates = Object.keys(req.body);
-  const allowedUpdates = ["name", "email", "age", "avatar"];
+  const allowedUpdates = ["name", "email", "avatar", "password"];
   const isValidOperation = updates.every((update) =>
     allowedUpdates.includes(update)
   );
